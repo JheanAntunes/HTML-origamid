@@ -5,6 +5,10 @@
   --color-text: #858585;
 }
 
+* {
+  box-sizing: border-box;
+}
+
 body {
   background-color: #dddddd;
   display: flex;
@@ -86,7 +90,14 @@ main section.container .product-description button {
   font-size: 14px;
   border-radius: 5px;
   color: white;
+  border: 1px solid var(--color-primary);
   cursor: pointer;
+}
+
+main section.container .product-description button:hover {
+  background-color: transparent;
+  color: var(--color-text);
+  transition: 0.3s;
 }
 
 main section.container::after {
@@ -125,4 +136,9 @@ main section.container .list-vantagens {
 main section.container .list-vantagens .icon--title {
   display: flex;
   gap: 1rem;
+}
+
+nav ul li:hover {
+  background-color: var(--color-text);
+  transition: 0.3s;
 }
