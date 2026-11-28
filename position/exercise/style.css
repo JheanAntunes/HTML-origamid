@@ -127,17 +127,34 @@ main section.container .title-vantangens {
   color: var(--color-text);
 }
 
-main section.container .list-vantagens {
+main section.container .item-vantagem {
   display: grid;
+  grid-template-columns: 1rem 1fr;
   background-color: var(--color-background);
-  grid-template-columns: 1fr;
-  gap: 1rem;
-  padding: 2rem;
+  column-gap: 1rem;
+  align-items: center;
 }
 
-main section.container .list-vantagens .icon--title {
-  display: flex;
+main section.container .list-vantagens {
+  display: grid;
+  grid-template-columns: 1fr;
   gap: 1rem;
+  margin-left: 1rem;
+  background-color: var(--color-background);
+}
+
+main section.container .list-vantagens div:nth-child(odd) {
+  background-color: var(--color-secondary);
+}
+
+main section.container .list-vantagens .item-vantagem::before {
+  content: "✓";
+  color: var(--color-primary);
+}
+
+main section.container .list-vantagens h1,
+p {
+  grid-column: 2/-1;
 }
 
 nav ul li:hover {
