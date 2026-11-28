@@ -89,14 +89,16 @@ main section.container .product-description button {
   cursor: pointer;
 }
 
-.line-red {
+main section.container::after {
+  content: "";
+  display: block;
   position: absolute;
   width: 3rem;
-  height: 3px;
-  top: 3rem;
+  height: 0.2rem;
   left: 50%;
   right: 50%;
   transform: translateX(-50%);
+  top: 3rem;
   background-color: var(--color-primary);
 }
 /* Segunda Coluna */
