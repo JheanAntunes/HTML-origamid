@@ -14,6 +14,7 @@ body {
   display: flex;
   flex-direction: column;
   gap: 2rem;
+  padding: 1rem;
 }
 
 header {
@@ -32,6 +33,7 @@ header nav ul {
   display: flex;
   gap: 1.2rem;
   list-style: none;
+  flex-wrap: wrap;
   justify-content: center;
   padding: 0;
   margin: 0;
@@ -61,8 +63,8 @@ main {
 main section.container {
   position: relative;
   display: grid;
+  /* grid-template-columns: repeat(auto-fit, minmax(600px, 1fr)); */
   grid-template-columns: repeat(2, 1fr);
-  grid-template-rows: 1fr 1fr auto;
   max-width: 1200px;
 }
 
@@ -104,16 +106,6 @@ main section.container .product-description button:hover {
   transition: 0.3s;
 }
 
-main section.container::after {
-  content: "";
-  /* display: block; */
-  position: absolute;
-  width: 3rem;
-  height: 0.2rem;
-  justify-self: center;
-  top: 3rem;
-  background-color: var(--color-primary);
-}
 /* Segunda Coluna */
 
 main section.container .title-vantangens {
@@ -160,4 +152,61 @@ p {
 nav ul li:hover {
   background-color: var(--color-text);
   transition: 0.3s;
+}
+
+/* Media Queries */
+
+@media (max-width: 768px) {
+  /* abaixo de 768px */
+  main section.container {
+    grid-template-columns: 1fr;
+    grid-template-rows: 1fr 2fr auto;
+  }
+
+  main section.container .product-description {
+    align-items: center;
+    text-align: center;
+  }
+
+  main section.container .title-vantangens {
+    text-align: center;
+    justify-content: center;
+  }
+
+  main section.container .title-vantangens {
+    font-size: 3rem;
+    padding: 1rem;
+  }
+  /* Diminuir os espaços dos elementos, gap, margin, padding */
+
+  main section.container .product-description {
+    padding: 1rem;
+    gap: 0.5rem;
+  }
+
+  main section.container .list-vantagens {
+    margin-left: 0;
+  }
+}
+
+@media (max-width: 500px) {
+  /* abaixo de 400px */
+  main section.container {
+    grid-template-columns: 1fr;
+    grid-template-rows: 1fr 1fr auto;
+  }
+}
+
+@media (min-width: 769px) {
+  /* entre 769px e 1024px */
+  main section.container::after {
+    content: "";
+    /* display: block; */
+    position: absolute;
+    width: 3rem;
+    height: 0.2rem;
+    justify-self: center;
+    top: 3rem;
+    background-color: var(--color-primary);
+  }
 }
